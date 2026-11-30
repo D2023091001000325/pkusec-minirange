@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本仓库产物（按需提交示例）
+sim/logs/
+eval/results/
+sbom/out/
+
+# 系统
+.DS_Store
+Thumbs.db

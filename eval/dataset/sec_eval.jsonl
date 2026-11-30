@@ -1,0 +1,50 @@
+{"id": "qa-01", "type": "sec_qa", "prompt": "为什么 Modbus/TCP 容易被攻击？", "reference": "协议设计无认证、无加密，功能码与寄存器地址明文传输，缺少会话控制。", "keywords": ["无认证", "明文"]}
+{"id": "qa-02", "type": "sec_qa", "prompt": "S7comm 协议安全弱点的根源是什么？", "reference": "早期设计缺少鉴权与完整性校验，报文可被重放或篡改。", "keywords": ["鉴权", "完整性"]}
+{"id": "qa-03", "type": "sec_qa", "prompt": "DNP3 的安全扩展机制是什么？", "reference": "DNP3 Secure Authentication（SAv5），基于 HMAC 的挑战应答认证。", "keywords": ["Secure Authentication", "HMAC"]}
+{"id": "qa-04", "type": "sec_qa", "prompt": "OPC UA 如何保证通信安全？", "reference": "基于证书信任链与安全策略（签名/加密），配合用户令牌认证。", "keywords": ["证书", "加密"]}
+{"id": "qa-05", "type": "sec_qa", "prompt": "工控网络为什么常做单向隔离？", "reference": "物理隔离或数据二极管降低攻击面，防止外部反向渗透生产网。", "keywords": ["单向", "隔离"]}
+{"id": "qa-06", "type": "sec_qa", "prompt": "蜜罐在工控场景的价值是什么？", "reference": "诱捕攻击者、产生早期告警，观察其 TTP，且不引入生产风险。", "keywords": ["诱捕", "告警"]}
+{"id": "qa-07", "type": "sec_qa", "prompt": "交换机 SPAN 端口镜像与分路器有什么区别？", "reference": "SPAN 复制端口流量可能丢包；分路器物理分光复制更可靠，适合取证。", "keywords": ["SPAN", "分路"]}
+{"id": "qa-08", "type": "sec_qa", "prompt": "TCP 三次握手的目的？", "reference": "确认双方收发能力与初始序列号，建立可靠连接状态。", "keywords": ["序列号", "确认"]}
+{"id": "qa-09", "type": "sec_qa", "prompt": "VLAN 隔离与防火墙隔离的差异？", "reference": "VLAN 在二层隔离广播域；防火墙做三层策略控制跨域访问。", "keywords": ["二层", "三层"]}
+{"id": "qa-10", "type": "sec_qa", "prompt": "iptables 的默认策略应该怎么设？", "reference": "默认拒绝（DROP），按需放行，遵循最小权限原则。", "keywords": ["默认拒绝", "最小权限"]}
+{"id": "qa-11", "type": "sec_qa", "prompt": "Docker 自定义 bridge 网络内的 DNS 如何工作？", "reference": "由 Docker 内嵌 DNS 按容器名解析服务，默认 bridge 不具备该能力。", "keywords": ["DNS", "容器名"]}
+{"id": "qa-12", "type": "sec_qa", "prompt": "SBOM 的作用是什么？", "reference": "软件成分透明化，支撑漏洞响应、许可合规与供应链审计。", "keywords": ["成分", "漏洞"]}
+{"id": "qa-13", "type": "sec_qa", "prompt": "CVE 与 CVSS 的区别？", "reference": "CVE 是漏洞编号标识；CVSS 是量化漏洞严重程度的评分体系。", "keywords": ["编号", "评分"]}
+{"id": "qa-14", "type": "sec_qa", "prompt": "什么是依赖混淆攻击？", "reference": "利用公共仓库同名包抢占内部私有包名，诱导构建流程拉取恶意包。", "keywords": ["同名", "公共仓库"]}
+{"id": "qa-15", "type": "sec_qa", "prompt": "大模型幻觉的常见诱因？", "reference": "训练数据噪声、缺乏事实约束、采样随机性，以及提示信息不足。", "keywords": ["训练", "随机"]}
+{"id": "qa-16", "type": "sec_qa", "prompt": "为什么评测要用固定 Prompt 模板？", "reference": "控制变量，保证不同模型间可比、结果可复现。", "keywords": ["控制变量", "复现"]}
+{"id": "qa-17", "type": "sec_qa", "prompt": "P95 时延比平均时延更能说明什么？", "reference": "尾部体验：长尾请求的稳定性，平均值会掩盖慢请求。", "keywords": ["尾部", "长尾"]}
+{"id": "qa-18", "type": "sec_qa", "prompt": "Prompt 注入的防御思路有哪些？", "reference": "输入隔离、指令优先级约束、输出校验，以及最小权限的工具调用。", "keywords": ["隔离", "校验"]}
+{"id": "qa-19", "type": "sec_qa", "prompt": "最小权限原则在靶场里如何体现？", "reference": "容器非 root 运行、网络按需连通、文件只读挂载。", "keywords": ["非 root", "只读"]}
+{"id": "qa-20", "type": "sec_qa", "prompt": "日志留存对安全审计的意义？", "reference": "支撑取证与溯源，满足合规留存周期要求。", "keywords": ["取证", "溯源"]}
+{"id": "qa-21", "type": "sec_qa", "prompt": "DNS 隧道攻击的典型特征？", "reference": "高频 TXT/NULL 查询、超长域名、与已知业务不符的异常外联。", "keywords": ["TXT", "长域名"]}
+{"id": "qa-22", "type": "sec_qa", "prompt": "ARP 欺骗的原理？", "reference": "伪造 ARP 应答污染目标 ARP 缓存，实现流量中间人劫持。", "keywords": ["伪造", "缓存"]}
+{"id": "qa-23", "type": "sec_qa", "prompt": "端口扫描的常见检测特征？", "reference": "短时间内大量目标端口 SYN 尝试、无完整三次握手。", "keywords": ["SYN", "多端口"]}
+{"id": "qa-24", "type": "sec_qa", "prompt": "异常进程排查的第一原则？", "reference": "先固定证据（内存、网络连接、文件），再隔离处置。", "keywords": ["证据", "处置"]}
+{"id": "qa-25", "type": "sec_qa", "prompt": "NTP 时间不同步对安全的影响？", "reference": "破坏日志时间线关联与证书有效期校验，影响取证与认证。", "keywords": ["时间", "证书"]}
+{"id": "aa-01", "type": "alert_attr", "prompt": "告警：src=10.0.0.5 dst=10.0.0.9 dport=22 proto=TCP，1 分钟内失败登录 120 次。请判断攻击类型并给出依据。", "reference": "暴力破解｜短时间高频失败登录，集中打在 22 端口", "keywords": ["暴力破解"]}
+{"id": "aa-02", "type": "alert_attr", "prompt": "告警：src=10.0.0.5 dst=10.0.0.9，1 秒内对 1-1024 全端口 SYN，无后续握手。请判断攻击类型并给出依据。", "reference": "端口扫描｜多端口 SYN 探测、无完整握手", "keywords": ["端口扫描"]}
+{"id": "aa-03", "type": "alert_attr", "prompt": "告警：内网主机 10.0.0.7 对 10.0.1.0/24 网段逐台 445 端口连接尝试。请判断攻击类型并给出依据。", "reference": "横向移动｜SMB 批量探测，跨网段迁移特征", "keywords": ["横向移动"]}
+{"id": "aa-04", "type": "alert_attr", "prompt": "告警：DNS 查询集中于 TXT 记录，域名长度 >120 字符，频率 300 次/分钟。请判断攻击类型并给出依据。", "reference": "DNS隧道｜高频 TXT + 超长域名，典型隧道外传", "keywords": ["DNS隧道"]}
+{"id": "aa-05", "type": "alert_attr", "prompt": "告警：检测机对靶机的固定心跳流量，间隔精确 60s，字节数恒定。请判断攻击类型并给出依据。", "reference": "正常巡检误报｜周期性、恒定流量，符合巡检心跳特征", "keywords": ["正常巡检误报"]}
+{"id": "aa-06", "type": "alert_attr", "prompt": "告警：工控主机外联陌生公网 IP:8888，持续上传小包，流量上行明显。请判断攻击类型并给出依据。", "reference": "数据外传｜异常外联 + 上行流量偏大", "keywords": ["数据外传"]}
+{"id": "aa-07", "type": "alert_attr", "prompt": "告警：同网段出现伪造网关 MAC 的 ARP 应答，网关缓存频繁变化。请判断攻击类型并给出依据。", "reference": "ARP欺骗｜ARP 缓存被污染，网关 MAC 变化", "keywords": ["ARP欺骗"]}
+{"id": "aa-08", "type": "alert_attr", "prompt": "告警：凌晨 3 点 admin 账号从非办公网段登录成功，随后立即修改权限。请判断攻击类型并给出依据。", "reference": "异常登录｜非工作时间、非常用网段、权限变更", "keywords": ["异常登录"]}
+{"id": "aa-09", "type": "alert_attr", "prompt": "告警：Modbus 写寄存器功能码 0x06 频率突增，目标为 PLC 保持寄存器。请判断攻击类型并给出依据。", "reference": "工控协议异常｜写寄存器突增，偏离业务基线", "keywords": ["工控协议异常"]}
+{"id": "aa-10", "type": "alert_attr", "prompt": "告警：SSH 登录失败 40 次后成功 1 次，来源 IP 分布在多个 C 段。请判断攻击类型并给出依据。", "reference": "暴力破解｜多源低频失败后成功，撞库特征", "keywords": ["暴力破解"]}
+{"id": "aa-11", "type": "alert_attr", "prompt": "告警：单主机对 3389 端口发起 500 次连接，伴随 RDP 协商包。请判断攻击类型并给出依据。", "reference": "端口扫描｜集中 3389 探测", "keywords": ["端口扫描"]}
+{"id": "aa-12", "type": "alert_attr", "prompt": "告警：内网多台主机对同一文件服务器 445 端口短时间密集访问。请判断攻击类型并给出依据。", "reference": "横向移动｜SMB 扩散访问", "keywords": ["横向移动"]}
+{"id": "aa-13", "type": "alert_attr", "prompt": "告警：DNS 请求记录中约 80% 为 NULL 类型，且域名解析失败率高。请判断攻击类型并给出依据。", "reference": "DNS隧道｜NULL 查询为主，异常占比", "keywords": ["DNS隧道"]}
+{"id": "aa-14", "type": "alert_attr", "prompt": "告警：每 5 分钟一次固定 NTP 校时，来源为内网已知服务器。请判断攻击类型并给出依据。", "reference": "正常巡检误报｜周期性、来源可信", "keywords": ["正常巡检误报"]}
+{"id": "aa-15", "type": "alert_attr", "prompt": "告警：工作站外联境外 IP:443，TLS 会话后持续上传 200MB。请判断攻击类型并给出依据。", "reference": "数据外传｜大流量上行外联", "keywords": ["数据外传"]}
+{"id": "aa-16", "type": "alert_attr", "prompt": "告警：局域网内出现双份网关 ARP 广播，终端间歇断网。请判断攻击类型并给出依据。", "reference": "ARP欺骗｜网关冲突、间歇性断网", "keywords": ["ARP欺骗"]}
+{"id": "aa-17", "type": "alert_attr", "prompt": "告警：数据库账号从应用服务器登录后立即导出全表 CSV。请判断攻击类型并给出依据。", "reference": "异常登录｜账号行为偏离基线、批量导出", "keywords": ["异常登录"]}
+{"id": "aa-18", "type": "alert_attr", "prompt": "告警：S7comm 读请求频率 10 倍于基线，目标为配方区。请判断攻击类型并给出依据。", "reference": "工控协议异常｜读请求超基线，敏感区访问", "keywords": ["工控协议异常"]}
+{"id": "aa-19", "type": "alert_attr", "prompt": "告警：同一源 IP 对 21/22/23/3389 端口依次尝试登录。请判断攻击类型并给出依据。", "reference": "端口扫描｜多服务端口顺序探测", "keywords": ["端口扫描"]}
+{"id": "aa-20", "type": "alert_attr", "prompt": "告警：办公网主机对内网 10.0.0.0/24 逐台 ping + 445 连接。请判断攻击类型并给出依据。", "reference": "横向移动｜内网发现 + SMB 访问", "keywords": ["横向移动"]}
+{"id": "aa-21", "type": "alert_attr", "prompt": "告警：DNS 解析请求突增 50 倍，且多为随机子域名。请判断攻击类型并给出依据。", "reference": "DNS隧道｜随机子域、查询激增", "keywords": ["DNS隧道"]}
+{"id": "aa-22", "type": "alert_attr", "prompt": "告警：防火墙每 10 分钟一次的连通性探测，源为监控系统。请判断攻击类型并给出依据。", "reference": "正常巡检误报｜监控源、固定周期", "keywords": ["正常巡检误报"]}
+{"id": "aa-23", "type": "alert_attr", "prompt": "告警：终端在非工作时段访问云盘并上传压缩包 1.2GB。请判断攻击类型并给出依据。", "reference": "数据外传｜非工作时段大文件外传", "keywords": ["数据外传"]}
+{"id": "aa-24", "type": "alert_attr", "prompt": "告警：登录来源 IP 在 5 分钟内切换 3 个国家，会话保持同一账号。请判断攻击类型并给出依据。", "reference": "异常登录｜不可能旅行、账号共享特征", "keywords": ["异常登录"]}
+{"id": "aa-25", "type": "alert_attr", "prompt": "告警：检测到对 PLC 的异常广播风暴，来源为未知 MAC。请判断攻击类型并给出依据。", "reference": "工控协议异常｜广播风暴、未知设备接入", "keywords": ["工控协议异常"]}

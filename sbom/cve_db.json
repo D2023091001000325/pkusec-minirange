@@ -1,0 +1,69 @@
+{
+  "note": "离线 CVE 演示库：8 条真实编号，版本区间为常见公开范围，仅供骨架演示；生产使用请对接 OSV/NVD，以官方数据为准。",
+  "cves": [
+    {
+      "id": "CVE-2017-18342",
+      "package": "pyyaml",
+      "affected": ">=0,<5.1",
+      "fixed": "5.1",
+      "cvss": "9.8",
+      "summary": "PyYAML yaml.load 默认加载器可执行任意代码（不安全反序列化）"
+    },
+    {
+      "id": "CVE-2020-14343",
+      "package": "pyyaml",
+      "affected": ">=5.1,<5.4",
+      "fixed": "5.4",
+      "cvss": "9.8",
+      "summary": "PyYAML FullLoader 仍可通过特制 YAML 触发代码执行"
+    },
+    {
+      "id": "CVE-2023-32681",
+      "package": "requests",
+      "affected": ">=2.3.0,<2.31.0",
+      "fixed": "2.31.0",
+      "cvss": "6.1",
+      "summary": "requests 在重定向场景可能泄漏 Proxy-Authorization 头"
+    },
+    {
+      "id": "CVE-2023-43804",
+      "package": "urllib3",
+      "affected": ">=1.26.0,<2.0.6",
+      "fixed": "2.0.6",
+      "cvss": "8.1",
+      "summary": "urllib3 跨源重定向时可能泄漏 Cookie 头"
+    },
+    {
+      "id": "CVE-2024-34064",
+      "package": "jinja2",
+      "affected": ">=0,<3.1.4",
+      "fixed": "3.1.4",
+      "cvss": "5.4",
+      "summary": "Jinja2 xmlattr 过滤器可被注入非属性键名，导致 XSS 风险"
+    },
+    {
+      "id": "CVE-2023-49083",
+      "package": "cryptography",
+      "affected": ">=3.1,<41.0.6",
+      "fixed": "41.0.6",
+      "cvss": "5.9",
+      "summary": "cryptography 处理 PKCS7 证书链时存在空指针解引用"
+    },
+    {
+      "id": "CVE-2023-48795",
+      "package": "paramiko",
+      "affected": ">=2.0.0,<3.4.0",
+      "fixed": "3.4.0",
+      "cvss": "5.9",
+      "summary": "SSH Terrapin 前缀截断攻击影响多种实现（含 paramiko）"
+    },
+    {
+      "id": "CVE-2024-22195",
+      "package": "jinja2",
+      "affected": ">=0,<3.1.3",
+      "fixed": "3.1.3",
+      "cvss": "5.4",
+      "summary": "Jinja2 的 xmlattr 过滤器存在属性名注入问题"
+    }
+  ]
+}

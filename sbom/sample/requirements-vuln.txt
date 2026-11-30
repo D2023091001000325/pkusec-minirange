@@ -1,0 +1,8 @@
+# 漏洞演示样本：故意使用旧版本，用来演示 sbom/cve.py 的检出能力
+# 用法：python sbom/scan.py --requirements sbom/sample/requirements-vuln.txt
+pyyaml==5.0
+requests==2.28.0
+urllib3==2.0.0
+jinja2==2.10
+paramiko==3.3.0
+packaging==23.2

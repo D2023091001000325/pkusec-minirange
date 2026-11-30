@@ -1,0 +1,30 @@
+# sim/topology.yaml
+# 场景编排：nodes(role/image/cmd) / network / edges(文档用) / traffic 四类字段
+# 结构先于代码：盲组时别人一眼看懂缺前端 / 缺检测 / 缺无人节点
+name: minirange-demo
+network: minirange-net        # docker bridge 名
+
+nodes:
+  - name: target-1
+    role: target               # 靶机
+    image: alpine:3.19
+    cmd: ["sh", "-c", "echo '[target-1] up role=target image=alpine:3.19'; while true; do sleep 1; done"]
+
+  - name: attacker-1
+    role: attacker             # 攻击机（只放合成流量，不做真实攻击）
+    image: alpine:3.19
+    cmd: ["sh", "-c", "echo '[attacker-1] up role=attacker image=alpine:3.19'; while true; do sleep 1; done"]
+
+  - name: detector-1
+    role: detector             # 检测机
+    image: alpine:3.19
+    cmd: ["sh", "-c", "echo '[detector-1] up role=detector image=alpine:3.19'; while true; do sleep 1; done"]
+
+edges:                         # 谁和谁互通（当前同一网桥全通，edges 先做文档用）
+  - [attacker-1, target-1]
+  - [target-1, detector-1]
+
+traffic:
+  pcap: pcaps/demo.pcap        # 合成 10 包样本（pcaps/make_demo_pcap.py 生成）
+  replay_on: attacker-1
+  tool: tcpreplay             # 容器内装 tcpreplay 或宿主机打

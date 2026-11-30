@@ -1,13 +1,16 @@
-# 仿真骨架依赖（方向④）
+# MiniRange 依赖（Python 3.10+）
+# 原则：最小依赖、如实口径——代码用到什么写什么，未用的不进清单
+
+# 仿真骨架（方向④）：Docker SDK 拉起容器节点
 docker>=7.0
 pyyaml>=6.0
 
-# 大模型评测（方向⑤）
+# 大模型评测（方向⑤）：OpenAI 兼容 API 调用
 httpx>=0.27
 jinja2>=3.1
 
-# 供应链清点（方向⑧）
+# 供应链清点（方向⑧）：版本号解析比较
 packaging>=24
 
-# 测试（可选，tests/ 也可用标准库 unittest 直接跑）
+# 测试（可选，tests/ 用标准库 unittest 也能直接跑）
 pytest>=8

@@ -1,0 +1,23 @@
+# 构建上下文排除项：不进镜像的东西
+# 原则：镜像只装源码+依赖，本地环境与运行产物一概不带入
+
+# 本地 Python 虚拟环境（镜像内由 requirements.txt 独立安装）
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# git 仓库元数据
+.git/
+.gitignore
+
+# 运行产物（clone 后现场生成）
+sim/logs/
+eval/results/
+sbom/out/
+
+# 编辑器/系统杂项
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
